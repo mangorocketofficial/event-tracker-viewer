@@ -1,32 +1,88 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex"><title>응모 현황판</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="robots" content="noindex"><meta name="theme-color" content="#12333f"><title>응모 현황판</title>
 <style>
-
-:root{--ink:#162333;--muted:#505f71;--line:#dde5e9;--bg:#f4f7f9;--teal:#065f56}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Malgun Gothic",system-ui,sans-serif}main{max-width:1140px;padding:32px 22px 48px;margin:auto}header{background:#12333f;color:white;padding:26px 28px;border-radius:18px}header h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.2}header p{margin:10px 0 0;color:#daeff4}a{color:#075b73;text-underline-offset:.2em}header a{color:#dbf9fb}h2{font-size:20px;margin:0}strong{font-weight:750}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:13px}.stat{padding:12px 14px;color:var(--muted)}.stat b{display:block;font-size:30px;line-height:1.18;color:var(--ink);font-variant-numeric:tabular-nums}.primary{border-color:#86cbbd;background:#e8f7f3}.primary b{color:var(--teal)}.panel{padding:16px}.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.filters button,select{font:inherit;border:1px solid #afbec6;border-radius:7px;color:var(--ink);background:white;padding:5px 10px}.filters button[aria-pressed=true]{background:#12333f;color:#fff;border-color:#12333f}button{cursor:pointer}:focus-visible{outline:3px solid #007f73;outline-offset:3px}.list{margin-top:8px}.row{display:grid;grid-template-columns:minmax(265px,2fr) minmax(110px,.65fr) minmax(90px,.6fr) minmax(230px,1.5fr);gap:10px;padding:11px 3px;border-top:1px solid var(--line);align-items:start}.row p{margin:3px 0 0;color:var(--muted);font-size:13px}.row .category{display:block;color:var(--muted);font-size:12px}.tag{display:inline-block;border-radius:999px;background:#eef2f5;color:#35455a;padding:2px 8px;white-space:nowrap;font-size:13px}.tag.auth{background:#e8efff;color:#233f74;margin:4px 4px 0 0}.tag.need{background:#fff1d9;color:#81510a}.tag.prep,.tag.planned{background:#e5f3f7;color:#13566d}.tag.submitted,.tag.waiting,.tag.won{background:#ddf5ed;color:#07584e}.urgent{background:#fffbef}.foot{color:var(--muted);font-size:13px}.summary,.shown{color:var(--muted);margin:10px 0}.empty{padding:18px 0} @media(max-width:700px){main{padding:14px 10px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:8px}.row{grid-template-columns:1fr auto}.row .detail{grid-column:1/-1}.panel{padding:12px}}
-
-.stats{grid-template-columns:repeat(6,1fr)}button.stat{text-align:left;font:inherit;color:var(--muted);cursor:pointer}.stat[aria-pressed=true]{outline:2px solid var(--teal);background:#e8f7f3}.event-reply{grid-column:1/-1;margin:5px 0 7px;padding:10px 12px;border:1px solid #d3e6e2;border-radius:10px;background:#f5fbfa;color:#172d31;font-size:14px}.event-reply summary{cursor:pointer;font-weight:700}.event-reply label{display:block;margin:7px 0}.event-reply textarea{display:block;width:100%;min-height:72px;margin:9px 0;padding:9px;font:inherit;border:1px solid #afbec6;border-radius:7px;background:white;color:#162333}.event-reply-buttons{display:flex;gap:8px;flex-wrap:wrap}.event-reply-buttons button{font:inherit;padding:6px 10px;border:1px solid #afbec6;border-radius:7px;background:white;color:#075b73}.event-reply-state{color:#505f71} @media(max-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
-#dc-list li{padding:9px 0;border-bottom:1px solid #8884} .dc-meta{font-size:.84em;opacity:.85}
-.setup{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.setup label{display:block;margin:8px 0}.setup input{display:block;font:inherit;width:100%;max-width:520px;padding:7px 9px;border:1px solid #afbec6;border-radius:7px;margin:6px 0}.setup button,.bar button{font:inherit;padding:6px 12px;border:1px solid #afbec6;border-radius:7px;background:#fff;color:#075b73}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;color:var(--muted);font-size:13px}.err{color:#a3261b}.hidden{display:none}.answered{color:#07584e;font-size:13px;margin:4px 0}
-</style></head><body><main>
-<header><h1>응모 현황판</h1><p id="snapshot">불러오는 중…</p><p>자격과 접수 조건을 확인한 건 전부 진행. 본인 확인이 필요한 건 따로 표시.</p></header>
-<div class="bar"><span id="source"></span><button type="button" id="reload">새로고침</button><button type="button" id="settingsBtn">연결 설정</button></div>
+:root{--ink:#14202c;--muted:#5b6876;--line:#e3e8ec;--bg:#f3f5f7;--card:#fff;--brand:#12333f;
+--claim:#2a55c9;--claim-bg:#eaf0ff;--need:#a35a00;--need-bg:#fff3e0;--todo:#0d6b5f;--todo-bg:#e6f5f1;--wait:#5a4bb5;--wait-bg:#f0edff;--done:#5b6876;--done-bg:#eef1f4;--hot:#c4321f}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top))}
+.top-in{max-width:980px;margin:auto;display:flex;align-items:center;gap:10px}
+.top h1{font-size:18px;margin:0;flex:1;white-space:nowrap}
+.top small{display:block;font-weight:400;font-size:12px;color:#bcd6de}
+.icon{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+main{max-width:980px;margin:auto;padding:12px 12px 60px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 12px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 10px;text-align:left;cursor:pointer;position:relative}
+.tab b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tab span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.tab[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}
+.tab.claim{color:var(--claim)}.tab.need{color:var(--need)}.tab.todo{color:var(--todo)}.tab.wait{color:var(--wait)}.tab.done{color:var(--done)}
+.tab .hot{display:inline-block;margin-left:6px;font-size:11px;font-style:normal;background:var(--hot);color:#fff;border-radius:99px;padding:0 6px;font-weight:700;vertical-align:1px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search{flex:1;min-width:140px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--card)}
+.hint{color:var(--muted);font-size:13px;margin:2px 2px 10px}
+.list{display:grid;gap:8px}
+.card{display:grid;grid-template-columns:56px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;border-left:4px solid var(--line)}
+.card.g-claim{border-left-color:var(--claim)}.card.g-need{border-left-color:var(--need)}.card.g-todo{border-left-color:var(--todo)}.card.g-wait{border-left-color:var(--wait)}.card.g-done{opacity:.8}
+.dday{text-align:center;border-radius:10px;background:var(--done-bg);padding:6px 0;align-self:start}
+.dday b{display:block;font-size:17px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dday small{display:block;font-size:11px;color:var(--muted)}
+.dday.d0,.dday.d1{background:#fde8e5;color:var(--hot)}.dday.d3{background:#fff1dc;color:#9a5600}.dday.past{background:#f1f1f1;color:#999}
+.title{font-weight:700;font-size:15.5px;text-decoration:none;line-height:1.35}
+.title:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px;align-items:center;font-size:12.5px;color:var(--muted)}
+.pill{border-radius:99px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-claim{background:var(--claim-bg);color:var(--claim)}.p-need{background:var(--need-bg);color:var(--need)}.p-todo{background:var(--todo-bg);color:var(--todo)}.p-wait{background:var(--wait-bg);color:var(--wait)}.p-done{background:var(--done-bg);color:var(--done)}
+.tag{background:#f2f4f6;border-radius:6px;padding:0 6px;font-size:12px}
+.star{color:#d48a00;font-weight:700}
+.claimbox{margin-top:7px;background:var(--claim-bg);color:#1d3f99;border-radius:8px;padding:6px 9px;font-size:13px}
+.claimbox.stale{background:#f1f1f1;color:#777}
+.note{margin:6px 0 0;font-size:13.5px;color:#334;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.note.open{display:block}
+.event-reply{margin-top:8px;padding:9px 11px;border:1px solid #f0d9b5;border-radius:10px;background:#fffaf2;font-size:14px}
+.event-reply summary{cursor:pointer;font-weight:700;color:var(--need)}
+.event-reply p{margin:6px 0}.event-reply label{display:block;margin:6px 0}
+.event-reply textarea{display:block;width:100%;min-height:70px;margin:8px 0;padding:8px;font:inherit;border:1px solid #d9c9ad;border-radius:8px}
+.event-reply-buttons{display:flex;gap:8px;flex-wrap:wrap}.event-reply-buttons button{padding:6px 12px;border:1px solid #d9c9ad;border-radius:8px;background:#fff;cursor:pointer}
+.event-reply-state{color:var(--muted);font-size:13px}
+.answered{color:var(--todo);font-size:12.5px;font-weight:600}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
+.more{display:block;margin:12px auto 0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;cursor:pointer}
+.setup{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.setup h2{font-size:16px;margin:0 0 6px}.setup label{display:block;margin:8px 0;font-size:13.5px}
+.setup input{display:block;width:100%;max-width:520px;padding:7px 9px;border:1px solid #c4cdd4;border-radius:8px;margin-top:4px}
+.setup button{padding:6px 12px;border:1px solid #c4cdd4;border-radius:8px;background:#fff;cursor:pointer;margin:4px 6px 0 0}
+.err{color:var(--hot)}.hidden{display:none!important}.foot{color:var(--muted);font-size:12.5px;margin-top:18px}
+:focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.tab{padding:7px 6px;text-align:center}.tab b{font-size:20px}.tab span{font-size:11px}.tab .hot{display:block;width:max-content;margin:3px auto 0}.icon .lbl{display:none}.card{grid-template-columns:48px 1fr;gap:8px;padding:10px}.dday b{font-size:15px}}
+</style></head><body>
+<div class="top"><div class="top-in"><h1>응모 현황판<small id="snapshot">불러오는 중…</small></h1><button class="icon" id="reload" type="button" aria-label="새로고침">↻<span class="lbl"> 새로고침</span></button><button class="icon" id="settingsBtn" type="button">설정</button></div></div>
+<main>
 <section class="setup hidden" id="setup" aria-labelledby="setupTitle">
 <h2 id="setupTitle">GitHub 연결</h2>
-<p>데이터는 비공개 저장소의 events.json에 있어요. 이 기기에서 처음 한 번만 토큰을 넣으면 이 브라우저에 저장돼요. 토큰은 GitHub 외 어디로도 보내지 않아요.</p>
+<p class="hint">데이터는 비공개 저장소의 events.json에 있어요. 이 기기에서 처음 한 번만 토큰을 넣으면 이 브라우저에 저장돼요. 토큰은 GitHub 말고는 어디로도 보내지 않아요.</p>
 <label>저장소 (소유자/이름)<input id="repoIn" autocomplete="off"></label>
 <label>파일 경로<input id="pathIn" autocomplete="off"></label>
 <label>토큰 (fine-grained, 이 저장소만 · Contents 권한)<input id="tokenIn" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-<p class="foot">Contents 읽기 전용이면 보기만, 읽기·쓰기면 아래 '내 답변'을 저장소에 바로 저장할 수 있어요.</p>
-<button type="button" id="saveSetup">저장하고 불러오기</button> <button type="button" id="clearSetup">이 기기에서 토큰 지우기</button>
-<p id="setupMsg" role="status"></p>
+<button type="button" id="saveSetup">저장하고 불러오기</button><button type="button" id="clearSetup">이 기기에서 토큰 지우기</button>
+<p id="setupMsg" role="status"></p><p class="hint" id="source"></p>
 </section>
-<section class="stats" id="stats" aria-label="응모 집계"></section>
-<section class="panel" aria-labelledby="listTitle">
-<div class="toolbar"><h2 id="listTitle">단순 이벤트 · 공모전</h2><div class="filters" aria-label="목록 필터"><button type="button" data-cat="all" aria-pressed="true">전체</button><button type="button" data-cat="event" aria-pressed="false">단순 이벤트</button><button type="button" data-cat="contest" aria-pressed="false">공모전</button><label for="status">상태</label><select id="status"><option value="all">전체 상태</option><option value="focus">오늘 우선 확인</option><option value="auth">로그인·인증 필요</option><option value="today">오늘 응모 예정</option></select> <input id="q" type="search" placeholder="검색" aria-label="검색" style="font:inherit;border:1px solid #afbec6;border-radius:7px;padding:5px 9px"></div></div>
-<p class="foot">본인 확인 항목에 질문과 답변란이 있어요. 맥북 크롬이나 노트20에 로그인한 창을 띄운 뒤 해당 칸을 체크하고 답을 남겨 <strong>저장소에 저장</strong>을 누르세요. Claude와 ChatGPT가 events.json에서 그 답을 읽어요. 쓰기 권한이 없는 기기에서는 <strong>답변 복사</strong>로 채팅에 붙여 넣으세요.</p><p class="shown" id="shown" role="status"></p><div class="list" id="list"></div>
-</section>
-<details id="dc-catalog" class="panel" style="margin-top:20px"><summary style="cursor:pointer" id="dcTitle">딸깍 이벤트 목록</summary><p>마감은 한국시간. 출처 목록에 있다는 뜻이며 실제 참가 자격이나 접수가 확인됐다는 뜻은 아니에요.</p><label>상태 <select id="dc-status"><option value="soon">오늘·내일 마감</option><option value="all">전체</option><option value="nologin">로그인 불필요 (목록 표기)</option><option value="login">로그인 필요</option><option value="source_only">공식 확인 전</option><option value="needs_user">본인 확인 필요</option><option value="verified">공식 확인</option><option value="waiting">결과 대기</option><option value="excluded">제외</option><option value="closed">마감</option></select></label> <label>검색 <input id="dc-search" type="search" placeholder="이벤트·주최자"></label> <span id="dc-count"></span><ul id="dc-list"></ul></details>
-<p class="foot">날짜는 한국시간. 데이터 원본은 GitHub 저장소의 events.json 하나이며, Claude·ChatGPT·사람이 모두 그 파일을 고쳐요. 이 화면은 읽어서 보여주기만 해요(답변 저장 제외).</p><noscript>목록과 필터를 보려면 브라우저에서 JavaScript를 켜주세요.</noscript>
+<nav class="tabs" id="tabs" aria-label="상태별 보기"></nav>
+<div class="bar" id="bar">
+ <button class="chip" type="button" data-src="mine" aria-pressed="true">내 목록</button>
+ <button class="chip" type="button" data-src="cand" aria-pressed="false">딸깍 후보</button>
+ <button class="chip" type="button" data-kind="all" aria-pressed="true">전체</button>
+ <button class="chip" type="button" data-kind="event" aria-pressed="false">이벤트</button>
+ <button class="chip" type="button" data-kind="contest" aria-pressed="false">공모전</button>
+ <input class="search" id="q" type="search" placeholder="검색 (이름·주최·메모)" aria-label="검색">
+</div>
+<p class="hint" id="hint" role="status"></p>
+<div class="list" id="list"></div>
+<button class="more hidden" id="more" type="button"></button>
+<p class="foot">날짜는 한국시간. 원본은 GitHub의 events.json 하나이며 Claude·ChatGPT·사람이 모두 그 파일을 고쳐요. 파란 띠는 다른 에이전트가 작업 중인 항목이에요(메모 첫 줄의 [작업중 · 담당 · 시간] 표시). 이 화면은 보기 전용이고, 내 답변 저장만 해요.</p>
 </main>
 <script>
 (()=>{'use strict';
@@ -56,7 +112,7 @@ async function load(){
  try{
   if(c.token){data=await readRemote(c);$('#source').textContent='GitHub '+c.repo+' · '+c.path;}
   else{const r=await fetch('events.json',{cache:'no-store'});if(!r.ok)throw new Error('토큰이 없어요. 연결 설정에서 넣어주세요');data=await r.json();$('#source').textContent='같은 폴더의 events.json';}
-  $('#setup').classList.add('hidden');render();renderCatalog();
+  $('#setup').classList.add('hidden');render();
  }catch(e){$('#source').textContent='';$('#snapshot').textContent='데이터를 불러오지 못했어요: '+e.message;fillSetup();$('#setup').classList.remove('hidden');$('#setupMsg').textContent=e.message;$('#setupMsg').className='err'}
 }
 async function saveAnswer(id,answer){
@@ -109,63 +165,95 @@ function panel(r){
 }
 
 // ---------- 날짜 ----------
-function dateOf(s){if(!s)return null;let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=s.match(/(\d{1,2})\/(\d{1,2})/);if(!m)return null;const t=kstToday(),y=+t.slice(0,4),mo=+m[1];const yy=(mo<+t.slice(5,7)-6)?y+1:y;return `${yy}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`}
+function dateOf(s){if(!s)return null;let m=String(s).match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=String(s).match(/(\d{1,2})\/(\d{1,2})/);if(!m)return null;const t=kstToday(),y=+t.slice(0,4),mo=+m[1];const yy=(mo<+t.slice(5,7)-6)?y+1:y;return `${yy}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`}
 const daysLeft=s=>{const d=dateOf(s);return d==null?null:Math.round((Date.parse(d)-Date.parse(kstToday()))/864e5)};
 
-// ---------- 메인 목록 ----------
+// ---------- 작업중 표시: note 첫 줄 "12/07 [작업중 · 담당 · 2026-12-07 23:30 KST까지] 할 일" ----------
+const CLAIM_RE=/^\s*(?:\d{1,2}\/\d{1,2}\s*)?\[작업중\s*·\s*([^·\]]+?)\s*·\s*([^\]]+?)\]\s*(.*)$/;
+function parseClaim(note){
+ const first=String(note||'').split('\n')[0];const m=first.match(CLAIM_RE);if(!m)return null;
+ const t=m[2].match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/);
+ const until=t?Date.parse(`${t[1]}-${t[2]}-${t[3]}T${t[4].padStart(2,'0')}:${t[5]}:00+09:00`):null;
+ return {owner:m[1].trim(),untilText:m[2].replace(/\s*KST\s*까지|\s*까지/g,'').trim(),task:m[3].trim(),stale:until!=null&&until<Date.now(),rest:String(note).split('\n').slice(1).join('\n').trim()};
+}
+
+// ---------- 공통 형태로 정리 ----------
+const GROUPS=[['claim','작업중'],['need','내 확인 필요'],['todo','할 일'],['wait','결과 대기'],['done','끝남']];
+const ITEM_G={check:'todo',prep:'todo',planned:'todo',need:'need',submitted:'wait',waiting:'wait',won:'done',lost:'done',excluded:'done'};
+const CAT_G={source_only:'todo',verified:'todo',needs_user:'need',waiting:'wait',excluded:'done',closed:'done'};
+function normalize(){
+ const focus=new Map((data.focus||[]).map((id,i)=>[id,i]));const mineIds=new Set((data.items||[]).map(r=>r.id));
+ const mine=(data.items||[]).map(r=>({r,src:'mine',kind:r.category,status:r.status,label:states[r.status]||r.status,base:ITEM_G[r.status]||'todo',deadline:r.deadline,dl:daysLeft(r.deadline),link:r.link,host:'',extra:r.result_date?'발표 '+r.result_date:'',focus:focus.has(r.id)?focus.get(r.id):null}));
+ const cand=((data.catalog||{}).items||[]).filter(r=>!mineIds.has(r.id)).map(r=>({r,src:'cand',kind:'event',status:r.status,label:catLabels[r.status]||r.status,base:CAT_G[r.status]||'todo',deadline:(r.deadline||'')+(r.deadline_time?' '+r.deadline_time:''),dl:daysLeft(r.deadline),link:r.entry_link||r.source_url,host:r.host,extra:[types[r.type],r.prize].filter(Boolean).join(' · '),focus:null}));
+ for(const x of [...mine,...cand]){x.claim=parseClaim(x.r.note);x.group=x.claim&&!x.claim.stale?'claim':x.base;x.past=x.dl!=null&&x.dl<0&&(x.group==='todo'||x.group==='need');x.text=[x.r.title,x.host,x.r.note,x.r.eligibility].join(' ').toLowerCase()}
+ return {mine,cand};
+}
+
+// ---------- 화면 ----------
+const view={tab:null,src:'mine',kind:'all',showPast:false};
 function render(){
- const rows=data.items||[],focus=new Map((data.focus||[]).map((id,i)=>[id,i])),today=kstToday();
- const isToday=r=>r.planned_date===today&&['planned','need'].includes(r.status);
- const after=new Set(['submitted','waiting','won','lost']);
- $('#snapshot').textContent=`${data.updated_at||''} 갱신${data.updated_by?' ('+data.updated_by+')':''} · 단순 이벤트 ${rows.filter(r=>r.category==='event').length}건 / 공모전 ${rows.filter(r=>r.category==='contest').length}건`;
- const stats=$('#stats');stats.replaceChildren();
- for(const [label,n,target] of [['오늘 응모 예정',rows.filter(isToday).length],['로그인 필요',rows.filter(r=>loginOf(r).length).length,'auth'],['본인 확인 대기',rows.filter(r=>r.status==='need').length,'need'],['응모 완료',rows.filter(r=>after.has(r.status)).length],['결과 대기',rows.filter(r=>r.status==='waiting').length],['당첨·수상',rows.filter(r=>r.status==='won').length]]){
-  const b=make(target?'button':'div',null,label.startsWith('오늘')?'stat primary':'stat');
-  if(target){b.type='button';b.dataset.quick=target;b.setAttribute('aria-pressed','false');b.onclick=()=>{cat='all';for(const x of document.querySelectorAll('button[data-cat]'))x.setAttribute('aria-pressed',String(x.dataset.cat==='all'));status.value=status.value===target?'all':target;draw();setCatalogFilter(status.value===target?(target==='auth'?'login':'needs_user'):'all')}}
-  b.append(make('span',label),make('b',String(n)));stats.append(b)}
- const status=$('#status');
- if(!status.dataset.init){for(const [v,n] of Object.entries(states))status.add(new Option(n,v));if(focus.size)status.value='focus';status.dataset.init='1';status.onchange=draw;$('#q').oninput=draw;for(const b of document.querySelectorAll('button[data-cat]'))b.onclick=()=>{cat=b.dataset.cat;for(const x of document.querySelectorAll('button[data-cat]'))x.setAttribute('aria-pressed',String(x===b));draw()}}
- function draw(){
-  const list=$('#list');list.replaceChildren();const sel=status.value,q=$('#q').value.trim().toLowerCase();
-  for(const b of document.querySelectorAll('button[data-quick]'))b.setAttribute('aria-pressed',String(b.dataset.quick===sel));
-  const res=rows.filter(r=>(cat==='all'||r.category===cat)&&(sel==='all'||(sel==='today'?isToday(r):sel==='focus'?focus.has(r.id):sel==='auth'?loginOf(r).length>0:r.status===sel))&&(!q||[r.title,r.note].join(' ').toLowerCase().includes(q)));
-  if(sel==='focus')res.sort((a,b)=>focus.get(a.id)-focus.get(b.id));
-  $('#shown').textContent=res.length+'건 표시';
-  if(!res.length){list.append(make('p','해당 상태의 항목이 없어요.','empty'));return}
-  for(const r of res){
-   const row=make('article',null,'row'+(isToday(r)?' urgent':''));const label=make('div');label.append(make('span',categories[r.category]||r.category,'category'));
-   const a=make('a',r.title);if(/^https:\/\//.test(r.link||'')){a.href=r.link;a.target='_blank';a.rel='noopener noreferrer'}label.append(a);
-   if(r.auth&&r.auth.length){const bd=make('div');for(const x of r.auth)bd.append(make('span',x,'tag auth'));label.append(bd)}
-   if(r.answer)label.append(make('p','✓ 내 답변 저장됨','answered'));
-   const dl=daysLeft(r.deadline);const date=make('div','마감 '+(r.deadline||'미정')+(dl!=null&&dl>=0&&!DONE.includes(r.status)?` (D-${dl||'day'})`:''));date.append(make('p','발표 '+(r.result_date||'미확인')));
-   row.append(label,date,make('span',states[r.status]||r.status,'tag '+r.status),make('div',r.note,'detail'));const p=panel(r);if(p)row.append(p);list.append(row)}
- }
- draw();
+ const all=normalize();const today=kstToday();
+ const upd=data.updated_at||'';$('#snapshot').textContent=`${upd} 갱신${data.updated_by?' · '+data.updated_by:''}`;
+ const pool=view.src==='mine'?all.mine:all.cand;
+ const counts={},hot={};for(const [g] of GROUPS){counts[g]=0;hot[g]=0}
+ for(const x of pool){if(x.past)continue;counts[x.group]++;if(x.dl!=null&&x.dl>=0&&x.dl<=1&&x.group!=='done'&&x.group!=='wait')hot[x.group]++}
+ if(!view.tab)view.tab=counts.claim?'claim':counts.need?'need':'todo';
+ const tabs=$('#tabs');tabs.replaceChildren();
+ for(const [g,name] of GROUPS){const b=make('button',null,'tab '+g);b.type='button';b.setAttribute('aria-pressed',String(view.tab===g));b.append(make('b',String(counts[g])),make('span',name));if(hot[g]){const h=make('i','급 '+hot[g],'hot');h.title='오늘·내일 마감 '+hot[g]+'건';b.append(h)};b.onclick=()=>{view.tab=g;view.showPast=false;render()};tabs.append(b)}
+ for(const c of document.querySelectorAll('[data-src]'))c.setAttribute('aria-pressed',String(c.dataset.src===view.src));
+ for(const c of document.querySelectorAll('[data-kind]')){c.setAttribute('aria-pressed',String(c.dataset.kind===view.kind));c.classList.toggle('hidden',view.src==='cand'&&c.dataset.kind!=='all')}
+ drawList(pool);
+}
+function sortFor(g){
+ const dk=x=>x.dl==null?9999:x.dl;
+ if(g==='wait')return (a,b)=>(dateOf(a.r.result_date)||'9')<(dateOf(b.r.result_date)||'9')?-1:1;
+ if(g==='done')return (a,b)=>(b.dl??-9999)-(a.dl??-9999);
+ return (a,b)=>(a.past-b.past)||(dk(a)-dk(b))||((a.focus??999)-(b.focus??999));
+}
+function drawList(pool){
+ const q=$('#q').value.trim().toLowerCase(),g=view.tab;
+ let rows=pool.filter(x=>x.group===g&&(view.kind==='all'||x.kind===view.kind)&&(!q||x.text.includes(q)));
+ rows.sort(sortFor(g));
+ const past=rows.filter(x=>x.past);if(!view.showPast)rows=rows.filter(x=>!x.past);
+ const tips={claim:'다른 세션·에이전트가 지금 맡은 항목이에요. 건드리지 말고 기다리면 돼요.',need:'내 로그인·답변이 있어야 진행되는 항목이에요. 답을 남기면 에이전트가 이어서 해요.',todo:'에이전트가 확인·응모할 항목이에요. 마감 가까운 순, ★는 오늘 우선 확인.',wait:'응모를 마치고 발표를 기다리는 항목이에요. 발표 빠른 순.',done:'당첨·미당첨·대상 아님·마감 항목이에요.'};
+ $('#hint').textContent=`${rows.length}건 · ${tips[g]}`;
+ const list=$('#list');list.replaceChildren();
+ if(!rows.length)list.append(make('div',q?'검색 결과가 없어요.':'이 상태의 항목이 없어요.','empty'));
+ for(const x of rows)list.append(card(x));
+ const more=$('#more');more.classList.toggle('hidden',!past.length);more.textContent=view.showPast?'마감 지난 항목 숨기기':`마감 지난 ${past.length}건 보기`;more.onclick=()=>{view.showPast=!view.showPast;drawList(pool)};
+}
+function card(x){
+ const r=x.r,c=make('article',null,'card g-'+x.group);
+ const d=make('div',null,'dday'+(x.dl==null?'':x.dl<0?' past':x.dl<=1?' d'+x.dl:x.dl<=3?' d3':''));
+ d.append(make('b',x.dl==null?'미정':x.dl<0?'마감':x.dl===0?'D-day':'D-'+x.dl),make('small',(dateOf(x.deadline)||'').slice(5).replace('-','/')||'마감일'));
+ const body=make('div');
+ const t=make('a',r.title,'title');if(/^https:\/\//.test(x.link||'')){t.href=x.link;t.target='_blank';t.rel='noopener noreferrer'}
+ if(x.focus!=null)body.append(make('span','★ ','star'));body.append(t);
+ const meta=make('div',null,'meta');
+ meta.append(make('span',x.label,'pill p-'+(x.group==='claim'?x.base:x.group)));
+ meta.append(make('span',x.src==='mine'?(categories[x.kind]||x.kind):(x.host||'딸깍')));
+ if(x.deadline)meta.append(make('span','마감 '+x.deadline));
+ if(x.extra)meta.append(make('span',x.extra));
+ for(const a of r.auth||[])meta.append(make('span',a,'tag'));
+ if(r.answer)meta.append(make('span','✓ 내 답변 있음','answered'));
+ body.append(meta);
+ let noteText=r.note||'';
+ if(x.claim){const cb=make('div',(x.claim.stale?'⏱ 표시 시간 지남 · ':'🔧 작업중 · ')+x.claim.owner+' · '+x.claim.untilText+'까지'+(x.claim.task?' — '+x.claim.task:''),'claimbox'+(x.claim.stale?' stale':''));body.append(cb);noteText=x.claim.rest}
+ if(noteText){const n=make('p',noteText,'note');n.title='눌러서 펼치기';n.onclick=()=>n.classList.toggle('open');body.append(n)}
+ const p=panel(r);if(p)body.append(p);
+ c.append(d,body);return c;
 }
 
-// ---------- 딸깍 목록 ----------
-let catalogDraw=()=>{};
-function setCatalogFilter(v){$('#dc-status').value=v;$('#dc-catalog').open=true;catalogDraw()}
-function renderCatalog(){
- const c=data.catalog||{items:[]},rows=c.items||[];
- $('#dcTitle').textContent=`딸깍 이벤트 ${rows.length}건 (${c.as_of||''} 기준)`;
- catalogDraw=()=>{const q=$('#dc-search').value.trim().toLowerCase(),v=$('#dc-status').value,out=$('#dc-list');
-  const f=rows.filter(r=>{const d=daysLeft(r.deadline);return (v==='all'||v==='soon'&&d!=null&&d>=0&&d<=1||v==='nologin'&&!r.login_required||v==='login'&&loginOf(r).length||v===r.status)&&(!q||[r.title,r.host,r.note,r.eligibility].join(' ').toLowerCase().includes(q))});
-  out.replaceChildren();$('#dc-count').textContent=f.length+' / '+rows.length+'건';
-  for(const r of f){const li=make('li'),a=make('a',r.title),meta=make('div',null,'dc-meta');a.href=r.entry_link||r.source_url;a.target='_blank';a.rel='noopener noreferrer';
-   meta.textContent=[r.host,(r.deadline||'마감 미정')+(r.deadline_time?' '+r.deadline_time:''),types[r.type],(r.auth||[]).join(' · '),catLabels[r.status]||r.status,r.note||r.eligibility,r.prize].filter(Boolean).join(' | ');
-   li.append(a,meta);if(r.answer)li.append(make('p','✓ 내 답변 저장됨','answered'));const p=panel(r);if(p)li.append(p);out.append(li)}};
- $('#dc-status').onchange=catalogDraw;$('#dc-search').oninput=catalogDraw;if($('#dc-catalog').open)catalogDraw();
- $('#dc-catalog').ontoggle=()=>{if($('#dc-catalog').open)catalogDraw()};
-}
-
-// ---------- 설정 ----------
+// ---------- 설정·이벤트 ----------
 function fillSetup(){const c=cfg();$('#repoIn').value=c.repo;$('#pathIn').value=c.path;$('#tokenIn').value='';$('#tokenIn').placeholder=c.token?'저장된 토큰 있음 (바꿀 때만 입력)':'github_pat_…'}
 function openSetup(){fillSetup();$('#setup').classList.toggle('hidden')}
-function _old(){const c=cfg();$('#repoIn').value=c.repo;$('#pathIn').value=c.path;$('#tokenIn').value='';$('#tokenIn').placeholder=c.token?'저장된 토큰 있음 (바꿀 때만 입력)':'github_pat_…';$('#setup').classList.toggle('hidden')}
 $('#settingsBtn').onclick=openSetup;$('#reload').onclick=load;
 $('#saveSetup').onclick=()=>{localStorage.setItem(LS.repo,$('#repoIn').value.trim()||DEFAULT_REPO);localStorage.setItem(LS.path,$('#pathIn').value.trim()||DEFAULT_PATH);const t=$('#tokenIn').value.trim();if(t)localStorage.setItem(LS.token,t);$('#setupMsg').textContent='';load()};
 $('#clearSetup').onclick=()=>{localStorage.removeItem(LS.token);$('#setupMsg').textContent='이 기기에서 토큰을 지웠어요.';$('#setupMsg').className=''};
+for(const c of document.querySelectorAll('[data-src]'))c.onclick=()=>{view.src=c.dataset.src;view.kind='all';view.tab=null;if(data)render()};
+for(const c of document.querySelectorAll('[data-kind]'))c.onclick=()=>{view.kind=c.dataset.kind;if(data)render()};
+$('#q').oninput=()=>{if(data)render()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&data&&cfg().token)load()});
 load();
 })();
 
