@@ -72,14 +72,15 @@ main{max-width:980px;margin:auto;padding:12px 12px 60px}
 </section>
 <nav class="tabs" id="tabs" aria-label="상태별 보기"></nav>
 <div class="bar" id="bar">
- <button class="chip" type="button" data-src="mine" aria-pressed="true">내 목록</button>
+ <button class="chip" type="button" data-src="all" aria-pressed="true">모두</button>
+ <button class="chip" type="button" data-src="mine" aria-pressed="false">내 목록</button>
  <button class="chip" type="button" data-src="cand" aria-pressed="false">딸깍 후보</button>
  <button class="chip" type="button" data-kind="all" aria-pressed="true">전체</button>
  <button class="chip" type="button" data-kind="event" aria-pressed="false">이벤트</button>
  <button class="chip" type="button" data-kind="contest" aria-pressed="false">공모전</button>
  <input class="search" id="q" type="search" placeholder="검색 (이름·주최·메모)" aria-label="검색">
 </div>
-<p class="hint" id="hint" role="status"></p>
+<p class="hint" id="srcInfo"></p><p class="hint" id="hint" role="status"></p>
 <div class="list" id="list"></div>
 <button class="more hidden" id="more" type="button"></button>
 <p class="foot">날짜는 한국시간. 원본은 GitHub의 events.json 하나이며 Claude·ChatGPT·사람이 모두 그 파일을 고쳐요. 파란 띠는 다른 에이전트가 작업 중인 항목이에요(메모 첫 줄의 [작업중 · 담당 · 시간] 표시). 이 화면은 보기 전용이고, 내 답변 저장만 해요.</p>
@@ -190,18 +191,20 @@ function normalize(){
 }
 
 // ---------- 화면 ----------
-const view={tab:null,src:'mine',kind:'all',showPast:false};
+const view={tab:null,src:'all',kind:'all',showPast:false};
 function render(){
  const all=normalize();const today=kstToday();
  const upd=data.updated_at||'';$('#snapshot').textContent=`${upd} 갱신${data.updated_by?' · '+data.updated_by:''}`;
- const pool=view.src==='mine'?all.mine:all.cand;
+ const pool=view.src==='mine'?all.mine:view.src==='cand'?all.cand:[...all.mine,...all.cand];
+ let pastN=0;
  const counts={},hot={};for(const [g] of GROUPS){counts[g]=0;hot[g]=0}
- for(const x of pool){if(x.past)continue;counts[x.group]++;if(x.dl!=null&&x.dl>=0&&x.dl<=1&&x.group!=='done'&&x.group!=='wait')hot[x.group]++}
+ for(const x of pool){if(x.past){pastN++;continue}counts[x.group]++;if(x.dl!=null&&x.dl>=0&&x.dl<=1&&x.group!=='done'&&x.group!=='wait')hot[x.group]++}
  if(!view.tab)view.tab=counts.claim?'claim':counts.need?'need':'todo';
  const tabs=$('#tabs');tabs.replaceChildren();
  for(const [g,name] of GROUPS){const b=make('button',null,'tab '+g);b.type='button';b.setAttribute('aria-pressed',String(view.tab===g));b.append(make('b',String(counts[g])),make('span',name));if(hot[g]){const h=make('i','급 '+hot[g],'hot');h.title='오늘·내일 마감 '+hot[g]+'건';b.append(h)};b.onclick=()=>{view.tab=g;view.showPast=false;render()};tabs.append(b)}
  for(const c of document.querySelectorAll('[data-src]'))c.setAttribute('aria-pressed',String(c.dataset.src===view.src));
  for(const c of document.querySelectorAll('[data-kind]')){c.setAttribute('aria-pressed',String(c.dataset.kind===view.kind));c.classList.toggle('hidden',view.src==='cand'&&c.dataset.kind!=='all')}
+ $('#srcInfo').textContent=`내 목록 ${all.mine.length} · 딸깍 후보 ${all.cand.length}건 (후보는 ${(data.catalog||{}).as_of||''} 수집본)`+(pastN?` · 마감 지나 숨긴 할 일 ${pastN}건`:'');
  drawList(pool);
 }
 function sortFor(g){
