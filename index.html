@@ -6,7 +6,7 @@
 
 .stats{grid-template-columns:repeat(6,1fr)}button.stat{text-align:left;font:inherit;color:var(--muted);cursor:pointer}.stat[aria-pressed=true]{outline:2px solid var(--teal);background:#e8f7f3}.event-reply{grid-column:1/-1;margin:5px 0 7px;padding:10px 12px;border:1px solid #d3e6e2;border-radius:10px;background:#f5fbfa;color:#172d31;font-size:14px}.event-reply summary{cursor:pointer;font-weight:700}.event-reply label{display:block;margin:7px 0}.event-reply textarea{display:block;width:100%;min-height:72px;margin:9px 0;padding:9px;font:inherit;border:1px solid #afbec6;border-radius:7px;background:white;color:#162333}.event-reply-buttons{display:flex;gap:8px;flex-wrap:wrap}.event-reply-buttons button{font:inherit;padding:6px 10px;border:1px solid #afbec6;border-radius:7px;background:white;color:#075b73}.event-reply-state{color:#505f71} @media(max-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 #dc-list li{padding:9px 0;border-bottom:1px solid #8884} .dc-meta{font-size:.84em;opacity:.85}
-.setup{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.setup input{font:inherit;width:100%;max-width:520px;padding:7px 9px;border:1px solid #afbec6;border-radius:7px;margin:6px 0}.setup button,.bar button{font:inherit;padding:6px 12px;border:1px solid #afbec6;border-radius:7px;background:#fff;color:#075b73}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;color:var(--muted);font-size:13px}.err{color:#a3261b}.hidden{display:none}.answered{color:#07584e;font-size:13px;margin:4px 0}
+.setup{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.setup label{display:block;margin:8px 0}.setup input{display:block;font:inherit;width:100%;max-width:520px;padding:7px 9px;border:1px solid #afbec6;border-radius:7px;margin:6px 0}.setup button,.bar button{font:inherit;padding:6px 12px;border:1px solid #afbec6;border-radius:7px;background:#fff;color:#075b73}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;color:var(--muted);font-size:13px}.err{color:#a3261b}.hidden{display:none}.answered{color:#07584e;font-size:13px;margin:4px 0}
 </style></head><body><main>
 <header><h1>응모 현황판</h1><p id="snapshot">불러오는 중…</p><p>자격과 접수 조건을 확인한 건 전부 진행. 본인 확인이 필요한 건 따로 표시.</p></header>
 <div class="bar"><span id="source"></span><button type="button" id="reload">새로고침</button><button type="button" id="settingsBtn">연결 설정</button></div>
@@ -57,7 +57,7 @@ async function load(){
   if(c.token){data=await readRemote(c);$('#source').textContent='GitHub '+c.repo+' · '+c.path;}
   else{const r=await fetch('events.json',{cache:'no-store'});if(!r.ok)throw new Error('토큰이 없어요. 연결 설정에서 넣어주세요');data=await r.json();$('#source').textContent='같은 폴더의 events.json';}
   $('#setup').classList.add('hidden');render();renderCatalog();
- }catch(e){$('#source').textContent='';$('#snapshot').textContent='데이터를 불러오지 못했어요: '+e.message;$('#setup').classList.remove('hidden');$('#setupMsg').textContent=e.message;$('#setupMsg').className='err'}
+ }catch(e){$('#source').textContent='';$('#snapshot').textContent='데이터를 불러오지 못했어요: '+e.message;fillSetup();$('#setup').classList.remove('hidden');$('#setupMsg').textContent=e.message;$('#setupMsg').className='err'}
 }
 async function saveAnswer(id,answer){
  const c=cfg();if(!c.token)throw new Error('토큰 없음');
@@ -160,7 +160,9 @@ function renderCatalog(){
 }
 
 // ---------- 설정 ----------
-function openSetup(){const c=cfg();$('#repoIn').value=c.repo;$('#pathIn').value=c.path;$('#tokenIn').value='';$('#tokenIn').placeholder=c.token?'저장된 토큰 있음 (바꿀 때만 입력)':'github_pat_…';$('#setup').classList.toggle('hidden')}
+function fillSetup(){const c=cfg();$('#repoIn').value=c.repo;$('#pathIn').value=c.path;$('#tokenIn').value='';$('#tokenIn').placeholder=c.token?'저장된 토큰 있음 (바꿀 때만 입력)':'github_pat_…'}
+function openSetup(){fillSetup();$('#setup').classList.toggle('hidden')}
+function _old(){const c=cfg();$('#repoIn').value=c.repo;$('#pathIn').value=c.path;$('#tokenIn').value='';$('#tokenIn').placeholder=c.token?'저장된 토큰 있음 (바꿀 때만 입력)':'github_pat_…';$('#setup').classList.toggle('hidden')}
 $('#settingsBtn').onclick=openSetup;$('#reload').onclick=load;
 $('#saveSetup').onclick=()=>{localStorage.setItem(LS.repo,$('#repoIn').value.trim()||DEFAULT_REPO);localStorage.setItem(LS.path,$('#pathIn').value.trim()||DEFAULT_PATH);const t=$('#tokenIn').value.trim();if(t)localStorage.setItem(LS.token,t);$('#setupMsg').textContent='';load()};
 $('#clearSetup').onclick=()=>{localStorage.removeItem(LS.token);$('#setupMsg').textContent='이 기기에서 토큰을 지웠어요.';$('#setupMsg').className=''};
